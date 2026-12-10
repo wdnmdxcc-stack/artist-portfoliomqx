@@ -1,0 +1,13 @@
+{
+  "name": "artist-atelier-pwa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimalist Museum Artist Portfolio PWA with Secret-Key Studio Editing",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.0.0"
+  }
+}
