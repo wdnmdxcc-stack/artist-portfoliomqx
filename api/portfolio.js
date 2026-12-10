@@ -4,6 +4,7 @@ import {
   decryptPrivateJson,
   encryptPrivateJson,
   getEditKeyFromRequest,
+  hasBlobStore,
   isServerConfigured,
   jsonResponse,
   verifySecretKey
@@ -38,7 +39,7 @@ async function readBlobText(pathname) {
 
 export async function GET(request) {
   try {
-    if (!process.env.BLOB_READ_WRITE_TOKEN) {
+    if (!hasBlobStore()) {
       return jsonResponse({ data: null, initialized: false, configured: false });
     }
 

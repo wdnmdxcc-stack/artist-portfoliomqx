@@ -1,7 +1,11 @@
 import crypto from "node:crypto";
 
+export function hasBlobStore() {
+  return Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
+}
+
 export function isServerConfigured() {
-  return Boolean(process.env.ATELIER_EDIT_KEY && process.env.BLOB_READ_WRITE_TOKEN);
+  return Boolean(process.env.ATELIER_EDIT_KEY && hasBlobStore());
 }
 
 export function getEditKeyFromRequest(request) {

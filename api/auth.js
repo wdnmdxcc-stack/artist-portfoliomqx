@@ -1,4 +1,4 @@
-import { isServerConfigured, jsonResponse, verifySecretKey } from "./_lib/auth.js";
+import { hasBlobStore, isServerConfigured, jsonResponse, verifySecretKey } from "./_lib/auth.js";
 
 export async function GET() {
   try {
@@ -6,7 +6,7 @@ export async function GET() {
       mode: "server",
       configured: isServerConfigured(),
       hasKey: Boolean(process.env.ATELIER_EDIT_KEY),
-      hasBlob: Boolean(process.env.BLOB_READ_WRITE_TOKEN)
+      hasBlob: hasBlobStore()
     });
   } catch (err) {
     console.error("GET /api/auth error:", err);
